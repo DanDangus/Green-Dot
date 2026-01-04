@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Green Dot</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <div class="title">Green Dot</div>
+        <div class="subtitle">Quietly hold your presence</div>
+      </header>
+
+      <section class="card">
+        <div class="row">
+          <div class="label">Status</div>
+          <div id="status-pill" class="pill">Idle</div>
+        </div>
+        <div class="row">
+          <div class="label">Enabled</div>
+          <label class="switch">
+            <input id="enabled-toggle" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="label">Days</div>
+        <div class="days" id="days"></div>
+
+        <div class="time-row">
+          <div>
+            <div class="label small">Start</div>
+            <input id="start-time" type="time" />
+          </div>
+          <div>
+            <div class="label small">End</div>
+            <input id="end-time" type="time" />
+          </div>
+        </div>
+
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <div class="label">Open at login</div>
+          <label class="switch">
+            <input id="open-login" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div id="robot-note" class="note"></div>
+      </section>
+
+      <footer>
+        <div class="footer-text">Runs quietly in the tray. Window hides on close.</div>
+      </footer>
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
