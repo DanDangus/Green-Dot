@@ -52,9 +52,13 @@ function loadState(state) {
   setStatus(state.within, currentConfig.enabled);
 
   if (!state.jiggleAvailable) {
-    elements.robotNote.textContent = 'Input jiggle is only wired up for macOS right now.';
-  } else {
+    elements.robotNote.textContent = 'Input jiggle is only available on macOS and Windows.';
+  } else if (state.platform === 'darwin') {
     elements.robotNote.textContent = 'Grant Accessibility permission when prompted so the jiggle works.';
+  } else if (state.platform === 'win32') {
+    elements.robotNote.textContent = 'Windows may prompt for permission; some security tools can block synthetic input.';
+  } else {
+    elements.robotNote.textContent = 'Input jiggle support is unavailable on this platform.';
   }
 }
 

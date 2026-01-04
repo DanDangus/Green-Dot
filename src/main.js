@@ -9,7 +9,7 @@ let config = null;
 let activeTimer = null;
 let jiggleTimer = null;
 let psbId = null;
-const jiggleAvailable = process.platform === 'darwin';
+const jiggleAvailable = process.platform === 'darwin' || process.platform === 'win32';
 const JIGGLE_INTERVAL_SEC = 60;
 
 const CONFIG_FILE = () => path.join(app.getPath('userData'), 'config.json');
@@ -84,6 +84,24 @@ function safeRobotMove() {
   if (!jiggleAvailable) return;
   if (process.platform === 'darwin') {
     execFile('/usr/bin/osascript', ['-e', 'tell application "System Events" to key code 56']);
+  } else if (process.platform === 'win32') {
+    const psCommand = `
+$code = @'
+using System;
+using System.Runtime.InteropServices;
+public class KeySend {
+  [DllImport("user32.dll")] public static extern void keybd_event(byte bVk, byte bScan, int dwFlags, int dwExtraInfo);
+}
+'@
+Add-Type -TypeDefinition $code -PassThru | Out-Null
+[KeySend]::keybd_event(0x10,0,0,0)
+[KeySend]::keybd_event(0x10,0,2,0)
+`;
+    execFile(
+      'powershell.exe',
+      ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', psCommand],
+      { windowsHide: true }
+    );
   }
 }
 
@@ -131,7 +149,8 @@ function notifyState() {
   mainWindow.webContents.send('state', {
     config,
     within,
-    jiggleAvailable
+    jiggleAvailable,
+    platform: process.platform
   });
 }
 
@@ -232,7 +251,7 @@ app.on('window-all-closed', (e) => {
 
 ipcMain.handle('get-state', () => {
   const within = config.enabled && isWithinSchedule(new Date(), config);
-  return { config, within, jiggleAvailable };
+  return { config, within, jiggleAvailable, platform: process.platform };
 });
 
 ipcMain.on('save-config', (_evt, next) => {

@@ -32,6 +32,18 @@
       "target": [
         "dir"
       ]
+    },
+    "win": {
+      "icon": "icon@1x.png",
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
     }
   }
 }
